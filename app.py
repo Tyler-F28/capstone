@@ -2,7 +2,7 @@
 
 from flask import Flask, render_template, request
 
-app = Flask(__name__)
+app = Flask(__name__)   
 
 # The services the shop sells. Each service is a dictionary
 # with a name and a price.
