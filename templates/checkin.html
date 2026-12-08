@@ -4,22 +4,18 @@
     <title>Check In</title>
 </head>
 <body>
-    <h1>Check In</h1>
-
-    <!-- action="/thanks": send the form to the /thanks route -->
-    <!-- method="get": put the form data in the address bar -->
-    <form action="/thanks" method="post">
-        <!-- name="owner" becomes the key. What the user types becomes the value. -->
-        <p>Your name: <input type="text" name="owner"></p>
-        <p>Pet's name: <input type="text" name="pet"></p>
-        <p>Service:
-            <!-- name="service" becomes the key when the form is sent -->
-            <select name="service">
-                {% for s in services %}
-                    <!-- value is what gets sent. The text between the tags is what the customer sees. -->
-                    <option value="{{ s['name'] }}">{{ s['name'] }} - ${{ s['price'] }}</option>
-                {% endfor %}
-            </select>
+<h1>Check In</h1>
+<!-- The form is sent back to /checkin, this time as a POST -->
+<form action="/checkin" method="post">
+<!-- required = the browser's check. It helps customers, but it isn't enough on its own. -->
+<p>Your name: <input type="text" name="owner" required></p>
+<p>Pet's name: <input type="text" name="pet" required></p>
+<p>Service:
+<select name="service" required>
+{% for s in services %}
+<option value="{{ s['name'] }}">{{ s['name'] }} - ${{ s['price'] }}</option>
+{% endfor %}
+</select>
         </p>
 
         <button type="submit">Check In</button>
