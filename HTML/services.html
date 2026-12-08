@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Our Services</title>
+</head>
+<body>
+    <h1>Our Services</h1>
+    <ul>
+        <!-- Repeat the <li> once for each service in the list -->
+        {% for s in services %}
+            <li>{{ s['name'] }} - ${{ s['price'] }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
